@@ -23,11 +23,17 @@ def main():
                 full_path = Path(os.path.join(root, file))
 
                 res = get_image_resolution(full_path)
+                if not res:
+                    print(f"ERROR! {full_path}, {res=}")
+                    continue
+                if str(res[0]) in full_path.name and str(res[1]) in full_path.name:
+                    print(f"Resolution exists {full_path}!")
+                    continue
                 new_name= f"{full_path.stem}_{res[0]}x{res[1]}{full_path.suffix}"
                 new_path = full_path.with_name(new_name)
                 
                 full_path.rename(new_path)
-                print(f"Renamed: {full_path} --> {new_path}")
+                # print(f"Renamed: {full_path} --> {new_path}")
                 #if res:
                 #    print(f"{full_path}: {res[0]}x{res[1]}")
                 #else:
